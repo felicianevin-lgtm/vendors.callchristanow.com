@@ -108,6 +108,7 @@
     font-size: 0.9rem;
   }
   .v .n { color: var(--ink); }
+  .v .note { display: block; font-size: 0.72rem; color: var(--gold); letter-spacing: 0.02em; margin-top: 0.1rem; }
   .v a {
     color: var(--muted);
     text-decoration: none;
@@ -226,7 +227,7 @@ const DATA = [
   ["Handyman", [["Donny Atherton", "(916) 359-9196"], ["Hasty Handyman", "(916) 923-8883"], ["Honest Lee Handyman", "(916) 542-1006"], ["Vizii Denis", "(916) 719-5295"]]],
   ["Home Inspection", [["Lester Inspections", "(916) 316-2655"], ["Bottomline Inspection", "(916) 879-5014"], ["Good Life Home Services", "(916) 481-0268"], ["Nighthawk Inspections", "(916) 587-4295"]]],
   ["Home Insurance", [["Ben Lauer", "(916) 200-5529"], ["Doug Rowley", "(916) 878-0391"], ["Orion180", "https://orion180.com/", "orion180.com"]]],
-  ["Home Staging", [["Simply Chic Staging", "(916) 594-4731"], ["Dana Guzman", "(530) 306-0194"], ["Heather's Houses", "(530) 887-9709"]]],
+  ["Home Staging", [["Simply Chic Staging", "(916) 594-4731"], ["Dana Guzman", "(530) 306-0194"], ["Heather's Houses|Occupied Staging", "(530) 887-9709"]]],
   ["Home Warranty", [["Home Warranty of America (Anthony Nunez)", "(916) 296-2186"], ["Fidelity Home Warranty", "(800) 862-6837"], ["Super Home Warranty", "(925) 848-1105"], ["Old Republic Home Protection", "(800) 445-6999"]]],
   ["Hot Water Heater", [["David (Hot Water Heater Company)", "(916) 276-9155"]]],
   ["Housecleaner", [["Esperanza", "(916) 261-6187"], ["Loni", "(253) 307-4588"]]],
@@ -279,7 +280,14 @@ for (const [cat, vendors] of DATA) {
     row.className = 'v';
     const name = document.createElement('span');
     name.className = 'n';
-    name.textContent = v[0];
+    const [nameText, noteText] = v[0].split('|');
+    name.textContent = nameText;
+    if (noteText) {
+      const note = document.createElement('span');
+      note.className = 'note';
+      note.textContent = '★ ' + noteText;
+      name.appendChild(note);
+    }
     row.appendChild(name);
     if (v.length > 1) {
       const link = document.createElement('a');
